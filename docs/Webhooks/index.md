@@ -88,7 +88,7 @@ To verify:
 2. Compute the HMAC of the raw request body using your signing secret
 3. Compare both signatures using a constant-time comparison function
 
-Generate a random, high-entropy signing secret and store it in a secrets manager or equivalent secure store. Do not hardcode it, commit it to source control, or write it to logs. You can rotate the secret with the `updateWebhook` mutation. The replacement is used for deliveries created after the update; a delivery already queued can still use the previous secret.
+Generate a random, high-entropy signing secret and store it in a secrets manager or equivalent secure store. Do not hardcode it, commit it to source control, or write it to logs. You can rotate the secret with the `updateWebhook` mutation. A delivery already in progress can still be signed with the previous secret for up to an hour, so accept both until then.
 
 ### Handle Webhook Events
 
@@ -170,12 +170,9 @@ Any `2xx` response acknowledges a successful delivery. Return it only after your
 
 ### Retries
 
-Xemelgo retries a delivery after a network error, a timeout, or a `408`, `425`, `429`, or `5xx` response:
+Xemelgo retries a delivery after a network error, a timeout, or a `408`, `425`, `429`, or `5xx` response. Retries continue for about 3 days, with longer waits between later attempts.
 
-- 4 quick retries in the first 36 minutes: 1, 5, 15, and 15 minutes apart.
-- Then 7 more, 1, 2, 4, 8, 12, 24, and 24 hours apart. The last attempt is about 3 days after the first.
-
-If you update the webhook's endpoint URL or signing secret, the hourly retries use the new values.
+Retries use the webhook's current endpoint URL and signing secret. After you change either one, a delivery already in progress can still use the previous value for up to an hour.
 
 Other `4xx` responses and redirects (`3xx`) are not retried. Xemelgo does not follow redirects, so register the final URL.
 
