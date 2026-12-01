@@ -170,7 +170,20 @@ Any `2xx` response acknowledges a successful delivery. Return it only after your
 
 ### Retries
 
-Xemelgo makes up to five delivery attempts for network errors, timeouts, `429` responses, and `5xx` responses. Other `4xx` responses are not retried. A retry can result in your endpoint receiving the same underlying event more than once.
+Xemelgo retries a delivery after a network error, a timeout, or a `408`, `425`, `429`, or `5xx` response:
+
+- 4 quick retries in the first 36 minutes: 1, 5, 15, and 15 minutes apart.
+- Then 7 more, 1, 2, 4, 8, 12, 24, and 24 hours apart. The last attempt is about 3 days after the first.
+
+If you update the webhook's endpoint URL or signing secret, the hourly retries use the new values.
+
+Other `4xx` responses and redirects (`3xx`) are not retried. Xemelgo does not follow redirects, so register the final URL.
+
+A retry can deliver the same event more than once, and a late retry can arrive after newer events. See [Ordering and Idempotency](#ordering-and-idempotency).
+
+### Failed Deliveries
+
+Xemelgo keeps a delivery for 30 days when every attempt fails or your endpoint returns a response that is not retried. Xemelgo may send these deliveries again once the issue is resolved. They keep their original delivery `id`.
 
 ### Ordering and Idempotency
 
@@ -183,5 +196,6 @@ Webhook delivery order is not guaranteed. Use the envelope `id` as the idempoten
 - Verify each signature against the exact raw request body using a constant-time comparison
 - Generate and securely store a random, high-entropy signing secret
 - Return a `2xx` response only after accepting the event for processing
+- Register the final HTTPS URL; redirects are not followed
 - Deduplicate retries using the delivery `id`
 - Keep handlers safe for duplicate and out-of-order delivery
