@@ -88,7 +88,7 @@ To verify:
 2. Compute the HMAC of the raw request body using your signing secret
 3. Compare both signatures using a constant-time comparison function
 
-Generate a random, high-entropy signing secret and store it in a secrets manager or equivalent secure store. Do not hardcode it, commit it to source control, or write it to logs. You can rotate the secret with the `updateWebhook` mutation. The replacement is used for deliveries created after the update; a delivery already queued can still use the previous secret.
+Generate a random, high-entropy signing secret and store it in a secrets manager or equivalent secure store. Do not hardcode it, commit it to source control, or write it to logs. You can rotate the secret with the `updateWebhook` mutation. A delivery already in progress can still be signed with the previous secret for up to an hour, so accept both until then.
 
 ### Handle Webhook Events
 
@@ -170,7 +170,17 @@ Any `2xx` response acknowledges a successful delivery. Return it only after your
 
 ### Retries
 
-Xemelgo makes up to five delivery attempts for network errors, timeouts, `429` responses, and `5xx` responses. Other `4xx` responses are not retried. A retry can result in your endpoint receiving the same underlying event more than once.
+Xemelgo retries a delivery after a network error, a timeout, or a `408`, `425`, `429`, or `5xx` response. Retries continue for about 3 days, with longer waits between later attempts.
+
+Retries use the webhook's current endpoint URL and signing secret. After you change either one, a delivery already in progress can still use the previous value for up to an hour.
+
+Other `4xx` responses and redirects (`3xx`) are not retried. Xemelgo does not follow redirects, so register the final URL.
+
+A retry can deliver the same event more than once, and a late retry can arrive after newer events. See [Ordering and Idempotency](#ordering-and-idempotency).
+
+### Failed Deliveries
+
+Xemelgo keeps a delivery for 30 days when every attempt fails or your endpoint returns a response that is not retried. Xemelgo may send these deliveries again once the issue is resolved. They keep their original delivery `id`.
 
 ### Ordering and Idempotency
 
@@ -183,5 +193,6 @@ Webhook delivery order is not guaranteed. Use the envelope `id` as the idempoten
 - Verify each signature against the exact raw request body using a constant-time comparison
 - Generate and securely store a random, high-entropy signing secret
 - Return a `2xx` response only after accepting the event for processing
+- Register the final HTTPS URL; redirects are not followed
 - Deduplicate retries using the delivery `id`
 - Keep handlers safe for duplicate and out-of-order delivery
