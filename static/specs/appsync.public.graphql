@@ -662,7 +662,7 @@ type AssetsPayload {
   nextToken: String
 }
 
-"""Input for attaching a tracker to a single work order."""
+"""Input for attaching one or more trackers to a single work order."""
 input AttachWorkOrderTrackerInput {
   """
   Whether to detach the tracker from any previous work order it was attached to. Defaults to false.
@@ -679,10 +679,17 @@ input AttachWorkOrderTrackerInput {
   """
   reuseTracker: Boolean
 
-  """Serial number of the tracker to attach."""
-  trackerSerial: String!
+  """
+  Serial number of the tracker to attach. Mutually exclusive with `trackers`.
+  """
+  trackerSerial: String @deprecated(reason: "Use trackers")
 
-  """Number of the work order to attach the tracker to."""
+  """
+  Trackers to attach to the work order. Mutually exclusive with `trackerSerial`.
+  """
+  trackers: [TrackerInput!]
+
+  """Number of the work order to attach the tracker(s) to."""
   workOrderNumber: String!
 }
 
