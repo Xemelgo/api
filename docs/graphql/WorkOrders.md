@@ -1091,7 +1091,14 @@ mutation AttachWorkOrderTracker($input: [AttachWorkOrderTrackerInput!]!, $option
       "detachTracker": true,
       "onboardingLocation": "example",
       "reuseTracker": true,
-      "trackerSerial": "E28011700000020ABC12345",
+      "trackers": [
+        {
+          "customProperties": "{\"weight\":\"15kg\",\"color\":\"blue\"}",
+          "encodingFormat": "example",
+          "reuseTrackerSerial": false,
+          "serial": "E28011700000020ABC12345"
+        }
+      ],
       "workOrderNumber": "example"
     }
   ],
@@ -1255,15 +1262,15 @@ mutation AttachWorkOrderTracker($input: [AttachWorkOrderTrackerInput!]!, $option
 
 ##### AttachWorkOrderTrackerInput {#type-attachworkordertrackerinput}
 
-Input for attaching a tracker to a single work order.
+Input for attaching one or more trackers to a single work order.
 
 | Field | Type | Description |
 |---|---|---|
 | `detachTracker` | `Boolean` | Whether to detach the tracker from any previous work order it was attached to. Defaults to false. |
 | `onboardingLocation` | `String` | Xemelgo-verified location identifier the work order should be onboarded to. |
 | `reuseTracker` | `Boolean` | Whether the tracker may be reused from a previous work order if already in use. Defaults to false. |
-| `trackerSerial` | `String!` | Serial number of the tracker to attach. |
-| `workOrderNumber` | `String!` | Number of the work order to attach the tracker to. |
+| `trackers` | [`[TrackerInput!]`](#type-trackerinput) | Trackers to attach to the work order. Mutually exclusive with `trackerSerial`. |
+| `workOrderNumber` | `String!` | Number of the work order to attach the tracker(s) to. |
 
 ##### WorkOrderProcessingOptions {#type-workorderprocessingoptions}
 

@@ -169,6 +169,7 @@ Sent when a new asset is created. The payload contains the full asset, including
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -180,6 +181,28 @@ Sent when a new asset is created. The payload contains the full asset, including
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.type.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.type.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 <details>
 <summary>Example event</summary>
@@ -221,7 +244,26 @@ Sent when a new asset is created. The payload contains the full asset, including
       "name": null,
       "number": null,
       "quantity": null,
-      "unit": null
+      "unit": null,
+      "categories": [
+        {
+          "id": "ASSET-TYPE-CATEGORY-CHILD",
+          "uuid": "33333333-3333-4333-8333-333333333333",
+          "name": "Child Category",
+          "description": "Child category description",
+          "customProperties": {
+            "categoryTs": "Category 12345"
+          },
+          "parent": {
+            "id": "ASSET-TYPE-CATEGORY-PARENT",
+            "uuid": "44444444-4444-4444-8444-444444444444",
+            "name": "Parent Category",
+            "description": null,
+            "customProperties": null,
+            "parent": null
+          }
+        }
+      ]
     },
     "uuid": "11111111-1111-4111-8111-111111111111",
     "trackers": [
@@ -930,6 +972,7 @@ Sent when assets are deleted. The payload contains the deleted assets.
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -941,6 +984,28 @@ Sent when assets are deleted. The payload contains the deleted assets.
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.type.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.type.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 <details>
 <summary>Example event</summary>
@@ -1000,7 +1065,26 @@ Sent when assets are deleted. The payload contains the deleted assets.
       "name": null,
       "number": null,
       "quantity": null,
-      "unit": null
+      "unit": null,
+      "categories": [
+        {
+          "id": "ASSET-TYPE-CATEGORY-CHILD",
+          "uuid": "33333333-3333-4333-8333-333333333333",
+          "name": "Child Category",
+          "description": "Child category description",
+          "customProperties": {
+            "categoryTs": "Category 12345"
+          },
+          "parent": {
+            "id": "ASSET-TYPE-CATEGORY-PARENT",
+            "uuid": "44444444-4444-4444-8444-444444444444",
+            "name": "Parent Category",
+            "description": null,
+            "customProperties": null,
+            "parent": null
+          }
+        }
+      ]
     },
     "uuid": "11111111-1111-4111-8111-111111111111",
     "trackers": null
@@ -1076,6 +1160,7 @@ Sent when a tracked asset is detected at or moved to a new location. The payload
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -1087,6 +1172,28 @@ Sent when a tracked asset is detected at or moved to a new location. The payload
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.type.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.type.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 <details>
 <summary>Example event</summary>
@@ -1150,7 +1257,26 @@ Sent when a tracked asset is detected at or moved to a new location. The payload
       "name": null,
       "number": null,
       "quantity": null,
-      "unit": null
+      "unit": null,
+      "categories": [
+        {
+          "id": "ASSET-TYPE-CATEGORY-CHILD",
+          "uuid": "33333333-3333-4333-8333-333333333333",
+          "name": "Child Category",
+          "description": "Child category description",
+          "customProperties": {
+            "categoryTs": "Category 12345"
+          },
+          "parent": {
+            "id": "ASSET-TYPE-CATEGORY-PARENT",
+            "uuid": "44444444-4444-4444-8444-444444444444",
+            "name": "Parent Category",
+            "description": null,
+            "customProperties": null,
+            "parent": null
+          }
+        }
+      ]
     },
     "uuid": "11111111-1111-4111-8111-111111111111",
     "trackers": [
@@ -1522,7 +1648,7 @@ Sent when an inventory item is marked as consumed. The payload contains the full
 | `location` | object · nullable |
 | `lotNumber` | string |
 | `name` | string · nullable |
-| `part` | object |
+| `part` | object · nullable |
 | `quantity` | integer · nullable |
 | `state` | string |
 | `trackerSerial` | string · nullable |
@@ -1568,6 +1694,7 @@ Sent when an inventory item is marked as consumed. The payload contains the full
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -1579,6 +1706,28 @@ Sent when an inventory item is marked as consumed. The payload contains the full
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.part.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.part.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 #### data.trackers
 
@@ -1664,7 +1813,26 @@ Sent when an inventory item is marked as consumed. The payload contains the full
       "name": "type1-name",
       "number": null,
       "quantity": null,
-      "unit": "EA"
+      "unit": "EA",
+      "categories": [
+        {
+          "id": "PART-CATEGORY-CHILD",
+          "uuid": "33333333-3333-4333-8333-333333333333",
+          "name": "Child Category",
+          "description": "Child category description",
+          "customProperties": {
+            "categoryTs": "Category 12345"
+          },
+          "parent": {
+            "id": "PART-CATEGORY-PARENT",
+            "uuid": "44444444-4444-4444-8444-444444444444",
+            "name": "Parent Category",
+            "description": null,
+            "customProperties": null,
+            "parent": null
+          }
+        }
+      ]
     },
     "quantity": null,
     "state": "onhand",
@@ -1710,7 +1878,7 @@ Sent when a new inventory item is created. The payload contains the full invento
 | `location` | object · nullable |
 | `lotNumber` | string |
 | `name` | string · nullable |
-| `part` | object |
+| `part` | object · nullable |
 | `quantity` | integer · nullable |
 | `state` | string |
 | `trackerSerial` | string · nullable |
@@ -1747,6 +1915,7 @@ Sent when a new inventory item is created. The payload contains the full invento
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -1758,6 +1927,28 @@ Sent when a new inventory item is created. The payload contains the full invento
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.part.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.part.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 #### data.trackers
 
@@ -1809,7 +2000,26 @@ Sent when a new inventory item is created. The payload contains the full invento
       "name": null,
       "number": null,
       "quantity": null,
-      "unit": null
+      "unit": null,
+      "categories": [
+        {
+          "id": "PART-CATEGORY-CHILD",
+          "uuid": "33333333-3333-4333-8333-333333333333",
+          "name": "Child Category",
+          "description": "Child category description",
+          "customProperties": {
+            "categoryTs": "Category 12345"
+          },
+          "parent": {
+            "id": "PART-CATEGORY-PARENT",
+            "uuid": "44444444-4444-4444-8444-444444444444",
+            "name": "Parent Category",
+            "description": null,
+            "customProperties": null,
+            "parent": null
+          }
+        }
+      ]
     },
     "quantity": 13,
     "state": "incoming",
@@ -2521,7 +2731,7 @@ Sent when inventory items are deleted. The payload contains the deleted inventor
 | `location` | object · nullable |
 | `lotNumber` | string |
 | `name` | string · nullable |
-| `part` | object |
+| `part` | object · nullable |
 | `quantity` | integer · nullable |
 | `state` | string |
 | `trackerSerial` | string · nullable |
@@ -2558,6 +2768,7 @@ Sent when inventory items are deleted. The payload contains the deleted inventor
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -2569,6 +2780,28 @@ Sent when inventory items are deleted. The payload contains the deleted inventor
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.part.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.part.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 #### data.trackers
 
@@ -2638,7 +2871,8 @@ Sent when inventory items are deleted. The payload contains the deleted inventor
       "name": null,
       "number": null,
       "quantity": null,
-      "unit": null
+      "unit": null,
+      "categories": null
     },
     "quantity": 13,
     "state": "incoming",
@@ -2675,7 +2909,7 @@ Sent when an inventory item is detected at or moved to a new location. The paylo
 | `location` | object · nullable |
 | `lotNumber` | string |
 | `name` | string · nullable |
-| `part` | object |
+| `part` | object · nullable |
 | `quantity` | integer · nullable |
 | `state` | string |
 | `trackerSerial` | string · nullable |
@@ -2712,6 +2946,7 @@ Sent when an inventory item is detected at or moved to a new location. The paylo
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -2723,6 +2958,28 @@ Sent when an inventory item is detected at or moved to a new location. The paylo
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.part.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.part.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 #### data.trackers
 
@@ -2796,7 +3053,26 @@ Sent when an inventory item is detected at or moved to a new location. The paylo
       "name": null,
       "number": null,
       "quantity": null,
-      "unit": null
+      "unit": null,
+      "categories": [
+        {
+          "id": "PART-CATEGORY-CHILD",
+          "uuid": "33333333-3333-4333-8333-333333333333",
+          "name": "Child Category",
+          "description": "Child category description",
+          "customProperties": {
+            "categoryTs": "Category 12345"
+          },
+          "parent": {
+            "id": "PART-CATEGORY-PARENT",
+            "uuid": "44444444-4444-4444-8444-444444444444",
+            "name": "Parent Category",
+            "description": null,
+            "customProperties": null,
+            "parent": null
+          }
+        }
+      ]
     },
     "quantity": 13,
     "state": "onhand",
@@ -2843,7 +3119,7 @@ Sent when a previously consumed inventory item is returned to stock. The payload
 | `location` | object · nullable |
 | `lotNumber` | string |
 | `name` | string · nullable |
-| `part` | object |
+| `part` | object · nullable |
 | `quantity` | integer · nullable |
 | `state` | string |
 | `trackerSerial` | string · nullable |
@@ -2889,6 +3165,7 @@ Sent when a previously consumed inventory item is returned to stock. The payload
 
 | Field | Type |
 |---|---|
+| `categories` | object[] · nullable |
 | `creationDate` | integer |
 | `customProperties` | object (free-form) · nullable |
 | `description` | string · nullable |
@@ -2900,6 +3177,28 @@ Sent when a previously consumed inventory item is returned to stock. The payload
 | `number` | string · nullable |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
+
+#### data.part.categories
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
+
+#### data.part.categories.parent
+
+| Field | Type |
+|---|---|
+| `customProperties` | object (free-form) · nullable |
+| `description` | string · nullable |
+| `id` | string |
+| `name` | string · nullable |
+| `parent` | object · nullable |
+| `uuid` | string |
 
 #### data.trackers
 
@@ -2985,7 +3284,26 @@ Sent when a previously consumed inventory item is returned to stock. The payload
       "name": "type1-name",
       "number": null,
       "quantity": null,
-      "unit": null
+      "unit": null,
+      "categories": [
+        {
+          "id": "PART-CATEGORY-CHILD",
+          "uuid": "33333333-3333-4333-8333-333333333333",
+          "name": "Child Category",
+          "description": "Child category description",
+          "customProperties": {
+            "categoryTs": "Category 12345"
+          },
+          "parent": {
+            "id": "PART-CATEGORY-PARENT",
+            "uuid": "44444444-4444-4444-8444-444444444444",
+            "name": "Parent Category",
+            "description": null,
+            "customProperties": null,
+            "parent": null
+          }
+        }
+      ]
     },
     "quantity": null,
     "state": "onhand",
@@ -3390,15 +3708,10 @@ Sent when a new work order is created. The payload contains the full work order 
 
 | Field | Type |
 |---|---|
-| `creationDate` | integer |
-| `customProperties` | object (free-form) |
 | `description` | string · nullable |
-| `id` | string |
-| `imagePath` | string · nullable |
-| `images` | string[] |
-| `lastUpdatedDate` | integer |
 | `name` | string · nullable |
 | `number` | string · nullable |
+| `partTypeNumber` | string |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
 
@@ -3444,15 +3757,10 @@ Sent when a new work order is created. The payload contains the full work order 
 
 | Field | Type |
 |---|---|
-| `creationDate` | integer |
-| `customProperties` | object (free-form) |
 | `description` | string · nullable |
-| `id` | string |
-| `imagePath` | string · nullable |
-| `images` | string[] |
-| `lastUpdatedDate` | integer |
 | `name` | string · nullable |
 | `number` | string · nullable |
+| `partTypeNumber` | string |
 | `quantity` | integer · nullable |
 | `unit` | string · nullable |
 
@@ -3495,7 +3803,14 @@ Sent when a new work order is created. The payload contains the full work order 
         "name": null,
         "quantity": 10,
         "trackerSerial": null,
-        "type": null
+        "type": {
+          "partTypeNumber": "PART-IN-TYPE-1",
+          "number": null,
+          "name": "Raw Material Part",
+          "description": null,
+          "unit": "EA",
+          "quantity": null
+        }
       }
     ],
     "isActive": true,
@@ -3512,7 +3827,14 @@ Sent when a new work order is created. The payload contains the full work order 
         "name": null,
         "quantity": 5,
         "trackerSerial": null,
-        "type": null
+        "type": {
+          "partTypeNumber": "PART-OUT-TYPE-1",
+          "number": null,
+          "name": "Finished Good Part",
+          "description": null,
+          "unit": "EA",
+          "quantity": null
+        }
       }
     ],
     "poNumber": "PO-12345",

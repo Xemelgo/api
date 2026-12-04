@@ -441,6 +441,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -520,7 +595,26 @@
                     "name": null,
                     "number": null,
                     "quantity": null,
-                    "unit": null
+                    "unit": null,
+                    "categories": [
+                      {
+                        "id": "ASSET-TYPE-CATEGORY-CHILD",
+                        "uuid": "33333333-3333-4333-8333-333333333333",
+                        "name": "Child Category",
+                        "description": "Child category description",
+                        "customProperties": {
+                          "categoryTs": "Category 12345"
+                        },
+                        "parent": {
+                          "id": "ASSET-TYPE-CATEGORY-PARENT",
+                          "uuid": "44444444-4444-4444-8444-444444444444",
+                          "name": "Parent Category",
+                          "description": null,
+                          "customProperties": null,
+                          "parent": null
+                        }
+                      }
+                    ]
                   },
                   "uuid": "11111111-1111-4111-8111-111111111111",
                   "trackers": [
@@ -2716,6 +2810,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -2813,7 +2982,26 @@
                     "name": null,
                     "number": null,
                     "quantity": null,
-                    "unit": null
+                    "unit": null,
+                    "categories": [
+                      {
+                        "id": "ASSET-TYPE-CATEGORY-CHILD",
+                        "uuid": "33333333-3333-4333-8333-333333333333",
+                        "name": "Child Category",
+                        "description": "Child category description",
+                        "customProperties": {
+                          "categoryTs": "Category 12345"
+                        },
+                        "parent": {
+                          "id": "ASSET-TYPE-CATEGORY-PARENT",
+                          "uuid": "44444444-4444-4444-8444-444444444444",
+                          "name": "Parent Category",
+                          "description": null,
+                          "customProperties": null,
+                          "parent": null
+                        }
+                      }
+                    ]
                   },
                   "uuid": "11111111-1111-4111-8111-111111111111",
                   "trackers": null
@@ -3089,6 +3277,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -3190,7 +3453,26 @@
                     "name": null,
                     "number": null,
                     "quantity": null,
-                    "unit": null
+                    "unit": null,
+                    "categories": [
+                      {
+                        "id": "ASSET-TYPE-CATEGORY-CHILD",
+                        "uuid": "33333333-3333-4333-8333-333333333333",
+                        "name": "Child Category",
+                        "description": "Child category description",
+                        "customProperties": {
+                          "categoryTs": "Category 12345"
+                        },
+                        "parent": {
+                          "id": "ASSET-TYPE-CATEGORY-PARENT",
+                          "uuid": "44444444-4444-4444-8444-444444444444",
+                          "name": "Parent Category",
+                          "description": null,
+                          "customProperties": null,
+                          "parent": null
+                        }
+                      }
+                    ]
                   },
                   "uuid": "11111111-1111-4111-8111-111111111111",
                   "trackers": [
@@ -4125,7 +4407,10 @@
                         ]
                       },
                       "part": {
-                        "type": "object",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
                         "properties": {
                           "creationDate": {
                             "type": "integer"
@@ -4187,6 +4472,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -4316,7 +4676,26 @@
                     "name": "type1-name",
                     "number": null,
                     "quantity": null,
-                    "unit": "EA"
+                    "unit": "EA",
+                    "categories": [
+                      {
+                        "id": "PART-CATEGORY-CHILD",
+                        "uuid": "33333333-3333-4333-8333-333333333333",
+                        "name": "Child Category",
+                        "description": "Child category description",
+                        "customProperties": {
+                          "categoryTs": "Category 12345"
+                        },
+                        "parent": {
+                          "id": "PART-CATEGORY-PARENT",
+                          "uuid": "44444444-4444-4444-8444-444444444444",
+                          "name": "Parent Category",
+                          "description": null,
+                          "customProperties": null,
+                          "parent": null
+                        }
+                      }
+                    ]
                   },
                   "quantity": null,
                   "state": "onhand",
@@ -4539,7 +4918,10 @@
                         ]
                       },
                       "part": {
-                        "type": "object",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
                         "properties": {
                           "creationDate": {
                             "type": "integer"
@@ -4601,6 +4983,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -4696,7 +5153,26 @@
                     "name": null,
                     "number": null,
                     "quantity": null,
-                    "unit": null
+                    "unit": null,
+                    "categories": [
+                      {
+                        "id": "PART-CATEGORY-CHILD",
+                        "uuid": "33333333-3333-4333-8333-333333333333",
+                        "name": "Child Category",
+                        "description": "Child category description",
+                        "customProperties": {
+                          "categoryTs": "Category 12345"
+                        },
+                        "parent": {
+                          "id": "PART-CATEGORY-PARENT",
+                          "uuid": "44444444-4444-4444-8444-444444444444",
+                          "name": "Parent Category",
+                          "description": null,
+                          "customProperties": null,
+                          "parent": null
+                        }
+                      }
+                    ]
                   },
                   "quantity": 13,
                   "state": "incoming",
@@ -6878,7 +7354,10 @@
                         ]
                       },
                       "part": {
-                        "type": "object",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
                         "properties": {
                           "creationDate": {
                             "type": "integer"
@@ -6940,6 +7419,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -7053,7 +7607,8 @@
                     "name": null,
                     "number": null,
                     "quantity": null,
-                    "unit": null
+                    "unit": null,
+                    "categories": null
                   },
                   "quantity": 13,
                   "state": "incoming",
@@ -7273,7 +7828,10 @@
                         ]
                       },
                       "part": {
-                        "type": "object",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
                         "properties": {
                           "creationDate": {
                             "type": "integer"
@@ -7335,6 +7893,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -7452,7 +8085,26 @@
                     "name": null,
                     "number": null,
                     "quantity": null,
-                    "unit": null
+                    "unit": null,
+                    "categories": [
+                      {
+                        "id": "PART-CATEGORY-CHILD",
+                        "uuid": "33333333-3333-4333-8333-333333333333",
+                        "name": "Child Category",
+                        "description": "Child category description",
+                        "customProperties": {
+                          "categoryTs": "Category 12345"
+                        },
+                        "parent": {
+                          "id": "PART-CATEGORY-PARENT",
+                          "uuid": "44444444-4444-4444-8444-444444444444",
+                          "name": "Parent Category",
+                          "description": null,
+                          "customProperties": null,
+                          "parent": null
+                        }
+                      }
+                    ]
                   },
                   "quantity": 13,
                   "state": "onhand",
@@ -7708,7 +8360,10 @@
                         ]
                       },
                       "part": {
-                        "type": "object",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
                         "properties": {
                           "creationDate": {
                             "type": "integer"
@@ -7770,6 +8425,81 @@
                               "string",
                               "null"
                             ]
+                          },
+                          "categories": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "uuid": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "customProperties": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                "parent": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "uuid": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "description": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "customProperties": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "additionalProperties": true
+                                    },
+                                    "parent": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       },
@@ -7899,7 +8629,26 @@
                     "name": "type1-name",
                     "number": null,
                     "quantity": null,
-                    "unit": null
+                    "unit": null,
+                    "categories": [
+                      {
+                        "id": "PART-CATEGORY-CHILD",
+                        "uuid": "33333333-3333-4333-8333-333333333333",
+                        "name": "Child Category",
+                        "description": "Child category description",
+                        "customProperties": {
+                          "categoryTs": "Category 12345"
+                        },
+                        "parent": {
+                          "id": "PART-CATEGORY-PARENT",
+                          "uuid": "44444444-4444-4444-8444-444444444444",
+                          "name": "Parent Category",
+                          "description": null,
+                          "customProperties": null,
+                          "parent": null
+                        }
+                      }
+                    ]
                   },
                   "quantity": null,
                   "state": "onhand",
@@ -8882,39 +9631,14 @@
                                 "null"
                               ],
                               "properties": {
-                                "creationDate": {
-                                  "type": "integer"
-                                },
-                                "customProperties": {
-                                  "type": "object",
-                                  "additionalProperties": true
-                                },
-                                "description": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
-                                },
-                                "id": {
+                                "partTypeNumber": {
                                   "type": "string"
                                 },
-                                "imagePath": {
+                                "number": {
                                   "type": [
                                     "string",
                                     "null"
                                   ]
-                                },
-                                "images": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": [
-                                      "string",
-                                      "null"
-                                    ]
-                                  }
-                                },
-                                "lastUpdatedDate": {
-                                  "type": "integer"
                                 },
                                 "name": {
                                   "type": [
@@ -8922,7 +9646,13 @@
                                     "null"
                                   ]
                                 },
-                                "number": {
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "unit": {
                                   "type": [
                                     "string",
                                     "null"
@@ -8931,12 +9661,6 @@
                                 "quantity": {
                                   "type": [
                                     "integer",
-                                    "null"
-                                  ]
-                                },
-                                "unit": {
-                                  "type": [
-                                    "string",
                                     "null"
                                   ]
                                 }
@@ -9100,39 +9824,14 @@
                                 "null"
                               ],
                               "properties": {
-                                "creationDate": {
-                                  "type": "integer"
-                                },
-                                "customProperties": {
-                                  "type": "object",
-                                  "additionalProperties": true
-                                },
-                                "description": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
-                                },
-                                "id": {
+                                "partTypeNumber": {
                                   "type": "string"
                                 },
-                                "imagePath": {
+                                "number": {
                                   "type": [
                                     "string",
                                     "null"
                                   ]
-                                },
-                                "images": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": [
-                                      "string",
-                                      "null"
-                                    ]
-                                  }
-                                },
-                                "lastUpdatedDate": {
-                                  "type": "integer"
                                 },
                                 "name": {
                                   "type": [
@@ -9140,7 +9839,13 @@
                                     "null"
                                   ]
                                 },
-                                "number": {
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "unit": {
                                   "type": [
                                     "string",
                                     "null"
@@ -9149,12 +9854,6 @@
                                 "quantity": {
                                   "type": [
                                     "integer",
-                                    "null"
-                                  ]
-                                },
-                                "unit": {
-                                  "type": [
-                                    "string",
                                     "null"
                                   ]
                                 }
@@ -9274,7 +9973,14 @@
                       "name": null,
                       "quantity": 10,
                       "trackerSerial": null,
-                      "type": null
+                      "type": {
+                        "partTypeNumber": "PART-IN-TYPE-1",
+                        "number": null,
+                        "name": "Raw Material Part",
+                        "description": null,
+                        "unit": "EA",
+                        "quantity": null
+                      }
                     }
                   ],
                   "isActive": true,
@@ -9291,7 +9997,14 @@
                       "name": null,
                       "quantity": 5,
                       "trackerSerial": null,
-                      "type": null
+                      "type": {
+                        "partTypeNumber": "PART-OUT-TYPE-1",
+                        "number": null,
+                        "name": "Finished Good Part",
+                        "description": null,
+                        "unit": "EA",
+                        "quantity": null
+                      }
                     }
                   ],
                   "poNumber": "PO-12345",
@@ -9465,39 +10178,14 @@
                                 "null"
                               ],
                               "properties": {
-                                "creationDate": {
-                                  "type": "integer"
-                                },
-                                "customProperties": {
-                                  "type": "object",
-                                  "additionalProperties": true
-                                },
-                                "description": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
-                                },
-                                "id": {
+                                "partTypeNumber": {
                                   "type": "string"
                                 },
-                                "imagePath": {
+                                "number": {
                                   "type": [
                                     "string",
                                     "null"
                                   ]
-                                },
-                                "images": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": [
-                                      "string",
-                                      "null"
-                                    ]
-                                  }
-                                },
-                                "lastUpdatedDate": {
-                                  "type": "integer"
                                 },
                                 "name": {
                                   "type": [
@@ -9505,7 +10193,13 @@
                                     "null"
                                   ]
                                 },
-                                "number": {
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "unit": {
                                   "type": [
                                     "string",
                                     "null"
@@ -9514,12 +10208,6 @@
                                 "quantity": {
                                   "type": [
                                     "integer",
-                                    "null"
-                                  ]
-                                },
-                                "unit": {
-                                  "type": [
-                                    "string",
                                     "null"
                                   ]
                                 }
@@ -9692,39 +10380,14 @@
                                 "null"
                               ],
                               "properties": {
-                                "creationDate": {
-                                  "type": "integer"
-                                },
-                                "customProperties": {
-                                  "type": "object",
-                                  "additionalProperties": true
-                                },
-                                "description": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
-                                },
-                                "id": {
+                                "partTypeNumber": {
                                   "type": "string"
                                 },
-                                "imagePath": {
+                                "number": {
                                   "type": [
                                     "string",
                                     "null"
                                   ]
-                                },
-                                "images": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": [
-                                      "string",
-                                      "null"
-                                    ]
-                                  }
-                                },
-                                "lastUpdatedDate": {
-                                  "type": "integer"
                                 },
                                 "name": {
                                   "type": [
@@ -9732,7 +10395,13 @@
                                     "null"
                                   ]
                                 },
-                                "number": {
+                                "description": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "unit": {
                                   "type": [
                                     "string",
                                     "null"
@@ -9741,12 +10410,6 @@
                                 "quantity": {
                                   "type": [
                                     "integer",
-                                    "null"
-                                  ]
-                                },
-                                "unit": {
-                                  "type": [
-                                    "string",
                                     "null"
                                   ]
                                 }
