@@ -343,7 +343,7 @@ Result of the createLocations mutation.
 
 ### deleteLocations
 
-Permanently delete one or more locations.
+Delete one or more locations. A deleted location no longer appears in queries, and its id can be used again.
 
 ```graphql
 mutation DeleteLocations($input: DeleteLocationsInput!) {
@@ -542,7 +542,7 @@ A location in the tenant's location hierarchy.
 | Field | Type | Description |
 |---|---|---|
 | `categoryId` | `String` | Identifier of the location category this location is classified under. |
-| `childLocationIds` | `[String!]` | Identifiers of locations nested directly beneath this one. |
+| `childLocationIds` | `[String!]` | Identifiers of locations nested directly beneath this one. Returned only by `locations` and `updateLocations`; null where the location is nested in another result, such as an item's location or a route stop. |
 | `customProperties` | `AWSJSON` | Additional custom properties, serialized as a JSON string. |
 | `customerId` | `String` | Identifier of the customer this location belongs to, if any. |
 | `description` | `String` | Free-text description of the location. |

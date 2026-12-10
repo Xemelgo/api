@@ -35,8 +35,8 @@ query CycleCount($id: String!) {
     expectedQuantity
     id
     locationCount
-    moveLocationId
     name
+    reconciliationMode
     status
     submissionId
     submittedAt
@@ -106,8 +106,8 @@ query CycleCount($id: String!) {
       "expectedQuantity": 1,
       "id": "cyclecount-001",
       "locationCount": 10,
-      "moveLocationId": "movelocation-001",
       "name": "Forklift 7",
+      "reconciliationMode": "APPLY",
       "status": "CANCELLED",
       "submissionId": "submission-001",
       "submittedAt": 1719792000000,
@@ -187,8 +187,8 @@ query CycleCounts($input: CycleCountsInput) {
       expectedQuantity
       id
       locationCount
-      moveLocationId
       name
+      reconciliationMode
       status
       submissionId
       submittedAt
@@ -257,7 +257,6 @@ query CycleCounts($input: CycleCountsInput) {
           "dueDate": null,
           "expectationCount": 2,
           "id": "cycle-count-001",
-          "moveLocationId": null,
           "name": "Warehouse inventory count",
           "status": "CREATED",
           "submissionId": null,
@@ -337,8 +336,8 @@ mutation CancelCycleCount($input: CancelCycleCountInput!) {
       expectedQuantity
       id
       locationCount
-      moveLocationId
       name
+      reconciliationMode
       status
       submissionId
       submittedAt
@@ -399,8 +398,8 @@ mutation CancelCycleCount($input: CancelCycleCountInput!) {
         "expectedQuantity": 1,
         "id": "cyclecount-001",
         "locationCount": 10,
-        "moveLocationId": "movelocation-001",
         "name": "Forklift 7",
+        "reconciliationMode": "APPLY",
         "status": "CANCELLED",
         "submissionId": "submission-001",
         "submittedAt": 1719792000000,
@@ -483,8 +482,8 @@ mutation CreateAssetCycleCount($input: CreateAssetCycleCountInput!) {
       expectedQuantity
       id
       locationCount
-      moveLocationId
       name
+      reconciliationMode
       status
       submissionId
       submittedAt
@@ -562,8 +561,8 @@ mutation CreateAssetCycleCount($input: CreateAssetCycleCountInput!) {
         "expectedQuantity": 1,
         "id": "assetcyclecount-001",
         "locationCount": 10,
-        "moveLocationId": "movelocation-001",
         "name": "Forklift 7",
+        "reconciliationMode": "APPLY",
         "status": "CANCELLED",
         "submissionId": "submission-001",
         "submittedAt": 1719792000000,
@@ -622,7 +621,6 @@ Fields for creating an Asset Cycle Count.
 | `blind` | `Boolean` | Whether counting clients should hide expected information from the counter. |
 | `dueDate` | `AWSTimestamp` | Time by which the Cycle Count should be completed, as an epoch timestamp in milliseconds. |
 | `id` | `String!` | Caller-generated, tenant-unique identifier for the Cycle Count. Reuse it when retrying creation. Up to 256 UTF-8 bytes. |
-| `moveLocationId` | `String` | Optional destination for moved Asset results. When omitted, each result's count location is used. |
 | `name` | `String!` | Name shown to people working with the Cycle Count. |
 | `scope` | [`AssetCycleCountScopeInput!`](#type-assetcyclecountscopeinput) | The locations, asset types, and states to include. |
 
@@ -660,8 +658,8 @@ mutation CreateInventoryCycleCount($input: CreateInventoryCycleCountInput!) {
       expectedQuantity
       id
       locationCount
-      moveLocationId
       name
+      reconciliationMode
       status
       submissionId
       submittedAt
@@ -740,7 +738,6 @@ mutation CreateInventoryCycleCount($input: CreateInventoryCycleCountInput!) {
         "dueDate": null,
         "expectationCount": 2,
         "id": "cycle-count-001",
-        "moveLocationId": null,
         "name": "Warehouse inventory count",
         "status": "CREATED",
         "submissionId": null,
@@ -773,7 +770,6 @@ Fields for creating an Inventory Cycle Count.
 | `dueDate` | `AWSTimestamp` | Time by which the Cycle Count should be completed, as an epoch timestamp in milliseconds. |
 | `expectations` | [`[InventoryCycleCountExpectationInput!]`](#type-inventorycyclecountexpectationinput) | Expected lines, at most 1,000, one for each part and location. Each line is counted by entering a quantity, not by scanning, and the result does not update inventory. Use this for inventory that is not tagged. Supply exactly one of expectations or scope. The lines cannot be changed after creation. |
 | `id` | `String!` | Caller-generated, tenant-unique identifier for the Cycle Count. Reuse it when retrying creation. Up to 256 UTF-8 bytes. |
-| `moveLocationId` | `String` | Optional destination for moved Inventory results. When omitted, each result's count location is used. |
 | `name` | `String!` | Name shown to people working with the Cycle Count. |
 | `scope` | [`InventoryCycleCountScopeInput`](#type-inventorycyclecountscopeinput) | Selects the inventory to count, which is counted by scanning each record. Expected quantities are what Xemelgo finds in scope, unless you supply them on parts or item field values. To count tagged inventory against quantities from another system, such as an ERP, use scope with supplied quantities. Supply exactly one of scope or expectations. |
 
@@ -823,8 +819,8 @@ mutation UpdateAssetCycleCount($input: UpdateAssetCycleCountInput!) {
       expectedQuantity
       id
       locationCount
-      moveLocationId
       name
+      reconciliationMode
       status
       submissionId
       submittedAt
@@ -904,8 +900,8 @@ mutation UpdateAssetCycleCount($input: UpdateAssetCycleCountInput!) {
         "expectedQuantity": 1,
         "id": "assetcyclecount-001",
         "locationCount": 10,
-        "moveLocationId": "movelocation-001",
         "name": "Forklift 7",
+        "reconciliationMode": "APPLY",
         "status": "CANCELLED",
         "submissionId": "submission-001",
         "submittedAt": 1719792000000,
@@ -964,7 +960,6 @@ Fields for updating an Asset Cycle Count.
 | `blind` | `Boolean` | Whether counting clients should hide expected information from the counter. |
 | `dueDate` | `AWSTimestamp` | New due date as an epoch timestamp in milliseconds. Set to null to remove it. |
 | `id` | `String!` | ID of the Asset Cycle Count to update. |
-| `moveLocationId` | `String` | New destination for moved Asset results. Set to null to use each result's count location. |
 | `name` | `String` | New name for the Cycle Count. |
 | `scope` | [`AssetCycleCountScopeInput`](#type-assetcyclecountscopeinput) | New scope for the Cycle Count. It replaces the whole current scope, including every item field value and supplied quantity, so send everything the Cycle Count should keep. Omit to keep the current scope. Paging tokens for the Cycle Count's expectations stop working. |
 
@@ -1002,8 +997,8 @@ mutation UpdateInventoryCycleCount($input: UpdateInventoryCycleCountInput!) {
       expectedQuantity
       id
       locationCount
-      moveLocationId
       name
+      reconciliationMode
       status
       submissionId
       submittedAt
@@ -1109,8 +1104,8 @@ mutation UpdateInventoryCycleCount($input: UpdateInventoryCycleCountInput!) {
         "expectedQuantity": 1,
         "id": "inventorycyclecount-001",
         "locationCount": 10,
-        "moveLocationId": "movelocation-001",
         "name": "Forklift 7",
+        "reconciliationMode": "APPLY",
         "status": "CANCELLED",
         "submissionId": "submission-001",
         "submittedAt": 1719792000000,
@@ -1169,7 +1164,6 @@ Fields for updating an Inventory Cycle Count.
 | `blind` | `Boolean` | Whether counting clients should hide expected information from the counter. |
 | `dueDate` | `AWSTimestamp` | New due date as an epoch timestamp in milliseconds. Set to null to remove it. |
 | `id` | `String!` | ID of the Inventory Cycle Count to update. |
-| `moveLocationId` | `String` | New destination for moved Inventory results. Set to null to use each result's count location. |
 | `name` | `String` | New name for the Cycle Count. |
 | `scope` | [`InventoryCycleCountScopeInput`](#type-inventorycyclecountscopeinput) | New scope for the Cycle Count. It replaces the whole current scope, including every item field value and supplied quantity, so send everything the Cycle Count should keep. Omit to keep the current scope. Paging tokens for the Cycle Count's expectations stop working. |
 
@@ -1211,8 +1205,8 @@ A request to count assets.
 | `id` | `String!` | Customer-facing identifier for the Cycle Count. Up to 256 UTF-8 bytes. |
 | `locationCount` | `Int` | Number of distinct locations with expected quantities. This can differ from the number of locations selected for the Cycle Count. Null if unavailable. |
 | `locations` | [`[CycleCountLocation!]`](#type-cyclecountlocation) | Locations chosen for the Cycle Count at creation, including any with nothing expected. |
-| `moveLocationId` | `String` | Optional destination for moved Asset results. When omitted, each result's count location is used. |
 | `name` | `String!` | Name shown to people working with the Cycle Count. |
+| `reconciliationMode` | [`CycleCountReconciliationMode!`](#type-cyclecountreconciliationmode) | Whether submitting the Cycle Count changes inventory, under the tenant's current settings. |
 | `scope` | [`AssetCycleCountScope`](#type-assetcyclecountscope) | What the Cycle Count includes. |
 | `status` | [`CycleCountStatus!`](#type-cyclecountstatus) | Current status of the Cycle Count. |
 | `submissionId` | `String` | Identifier of the current submission. Webhook payloads for the submission carry the same identifier. Null before submission, and again after a failed submission. |
@@ -1271,8 +1265,8 @@ Fields shared by Inventory and Asset Cycle Counts.
 | `id` | `String!` | Customer-facing identifier for the Cycle Count. Up to 256 UTF-8 bytes. |
 | `locationCount` | `Int` | Number of distinct locations with expected quantities. This can differ from the number of locations selected for the Cycle Count. Null if unavailable. |
 | `locations` | [`[CycleCountLocation!]`](#type-cyclecountlocation) | Locations in the Cycle Count. For a scope count, the locations chosen at creation, including any with nothing expected. For a count created with expected lines, the distinct locations in those lines. |
-| `moveLocationId` | `String` | Optional destination for results marked as moved. When omitted, each result's count location is used. |
 | `name` | `String!` | Name shown to people working with the Cycle Count. |
+| `reconciliationMode` | [`CycleCountReconciliationMode!`](#type-cyclecountreconciliationmode) | Whether submitting the Cycle Count changes inventory, under the tenant's current settings. |
 | `status` | [`CycleCountStatus!`](#type-cyclecountstatus) | Current status of the Cycle Count. |
 | `submissionId` | `String` | Identifier of the current submission. Webhook payloads for the submission carry the same identifier. Null before submission, and again after a failed submission. |
 | `submittedAt` | `AWSTimestamp` | Time when the Cycle Count was submitted, as an epoch timestamp in milliseconds. |
@@ -1451,6 +1445,15 @@ One end of an item field range. Supply exactly one of value and relativeToNow.
 | `relativeToNow` | [`CycleCountTimeOffsetInput`](#type-cyclecounttimeoffsetinput) | A time relative to now, for a date field, negative for the past: -30 DAYS is 30 days ago and 7 DAYS is 7 days from now. A Cycle Count created ahead of time still includes items that enter the range later. |
 | `value` | `Float` | A whole number. For a date, an epoch timestamp in milliseconds. |
 
+#### CycleCountReconciliationMode {#type-cyclecountreconciliationmode}
+
+What submitting a Cycle Count does to inventory. New values may be added, so treat an unknown value like REPORT_ONLY.
+
+| Value | Description |
+|---|---|
+| `APPLY` | The submission changes inventory to match what was counted. |
+| `REPORT_ONLY` | The submission produces a report and changes no inventory. |
+
 #### CycleCountStatus {#type-cyclecountstatus}
 
 The status of a Cycle Count. New values may be added, so treat an unknown value like CREATED.
@@ -1523,8 +1526,8 @@ A request to count inventory.
 | `id` | `String!` | Customer-facing identifier for the Cycle Count. Up to 256 UTF-8 bytes. |
 | `locationCount` | `Int` | Number of distinct locations with expected quantities. This can differ from the number of locations selected for the Cycle Count. Null if unavailable. |
 | `locations` | [`[CycleCountLocation!]`](#type-cyclecountlocation) | Locations in the Cycle Count. For a scope count, the locations chosen at creation, including any with nothing expected. For a count created with expected lines, the distinct locations in those lines. |
-| `moveLocationId` | `String` | Optional destination for moved Inventory results. When omitted, each result's count location is used. |
 | `name` | `String!` | Name shown to people working with the Cycle Count. |
+| `reconciliationMode` | [`CycleCountReconciliationMode!`](#type-cyclecountreconciliationmode) | Whether submitting the Cycle Count changes inventory, under the tenant's current settings. |
 | `scope` | [`InventoryCycleCountScope`](#type-inventorycyclecountscope) | What the Cycle Count includes. Null for a Cycle Count created with expected lines. |
 | `status` | [`CycleCountStatus!`](#type-cyclecountstatus) | Current status of the Cycle Count. |
 | `submissionId` | `String` | Identifier of the current submission. Webhook payloads for the submission carry the same identifier. Null before submission, and again after a failed submission. |
