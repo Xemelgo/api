@@ -192,13 +192,13 @@ type AssetCycleCount implements CycleCount {
   """
   locations: [CycleCountLocation!]
 
-  """
-  Optional destination for moved Asset results. When omitted, each result's count location is used.
-  """
-  moveLocationId: String
-
   """Name shown to people working with the Cycle Count."""
   name: String!
+
+  """
+  Whether submitting the Cycle Count changes inventory, under the tenant's current settings.
+  """
+  reconciliationMode: CycleCountReconciliationMode!
 
   """What the Cycle Count includes."""
   scope: AssetCycleCountScope
@@ -662,7 +662,7 @@ type AssetsPayload {
   nextToken: String
 }
 
-"""Input for attaching a tracker to a single work order."""
+"""Input for attaching one or more trackers to a single work order."""
 input AttachWorkOrderTrackerInput {
   """
   Whether to detach the tracker from any previous work order it was attached to. Defaults to false.
@@ -679,10 +679,17 @@ input AttachWorkOrderTrackerInput {
   """
   reuseTracker: Boolean
 
-  """Serial number of the tracker to attach."""
-  trackerSerial: String!
+  """
+  Serial number of the tracker to attach. Mutually exclusive with `trackers`.
+  """
+  trackerSerial: String @deprecated(reason: "Use trackers")
 
-  """Number of the work order to attach the tracker to."""
+  """
+  Trackers to attach to the work order. Mutually exclusive with `trackerSerial`.
+  """
+  trackers: [TrackerInput!]
+
+  """Number of the work order to attach the tracker(s) to."""
   workOrderNumber: String!
 }
 
@@ -1107,11 +1114,6 @@ input CreateAssetCycleCountInput {
   """
   id: String!
 
-  """
-  Optional destination for moved Asset results. When omitted, each result's count location is used.
-  """
-  moveLocationId: String
-
   """Name shown to people working with the Cycle Count."""
   name: String!
 
@@ -1424,11 +1426,6 @@ input CreateInventoryCycleCountInput {
   Caller-generated, tenant-unique identifier for the Cycle Count. Reuse it when retrying creation. Up to 256 UTF-8 bytes.
   """
   id: String!
-
-  """
-  Optional destination for moved Inventory results. When omitted, each result's count location is used.
-  """
-  moveLocationId: String
 
   """Name shown to people working with the Cycle Count."""
   name: String!
@@ -1959,13 +1956,13 @@ interface CycleCount {
   """
   locations: [CycleCountLocation!]
 
-  """
-  Optional destination for results marked as moved. When omitted, each result's count location is used.
-  """
-  moveLocationId: String
-
   """Name shown to people working with the Cycle Count."""
   name: String!
+
+  """
+  Whether submitting the Cycle Count changes inventory, under the tenant's current settings.
+  """
+  reconciliationMode: CycleCountReconciliationMode!
 
   """Current status of the Cycle Count."""
   status: CycleCountStatus!
@@ -2271,6 +2268,17 @@ input CycleCountRangeBoundInput {
 
   """A whole number. For a date, an epoch timestamp in milliseconds."""
   value: Float
+}
+
+"""
+What submitting a Cycle Count does to inventory. New values may be added, so treat an unknown value like REPORT_ONLY.
+"""
+enum CycleCountReconciliationMode {
+  """The submission changes inventory to match what was counted."""
+  APPLY
+
+  """The submission produces a report and changes no inventory."""
+  REPORT_ONLY
 }
 
 """
@@ -2713,13 +2721,13 @@ type InventoryCycleCount implements CycleCount {
   """
   locations: [CycleCountLocation!]
 
-  """
-  Optional destination for moved Inventory results. When omitted, each result's count location is used.
-  """
-  moveLocationId: String
-
   """Name shown to people working with the Cycle Count."""
   name: String!
+
+  """
+  Whether submitting the Cycle Count changes inventory, under the tenant's current settings.
+  """
+  reconciliationMode: CycleCountReconciliationMode!
 
   """
   What the Cycle Count includes. Null for a Cycle Count created with expected lines.
@@ -3453,7 +3461,10 @@ type LocationV2 {
   """Identifier of the location category this location is classified under."""
   categoryId: String
 
-  """Identifiers of locations nested directly beneath this one."""
+  """
+  Identifiers of locations nested directly beneath this one. Returned only by `locations` and `updateLocations`; null
+  where the location is nested in another result, such as an item's location or a route stop.
+  """
   childLocationIds: [String!]
 
   """Additional custom properties, serialized as a JSON string."""
@@ -3610,7 +3621,9 @@ type Mutation {
   """Deletes an inventory transfer order and returns the deleted order."""
   deleteInventoryTransferOrder(input: DeleteInventoryTransferOrderInput): DeleteInventoryTransferOrderPayload
 
-  """Permanently delete one or more locations."""
+  """
+  Delete one or more locations. A deleted location no longer appears in queries, and its id can be used again.
+  """
   deleteLocations(input: DeleteLocationsInput!): DeleteLocationsPayload
 
   """Deletes a package transfer order and returns the deleted order."""
@@ -5439,11 +5452,6 @@ input UpdateAssetCycleCountInput {
   """ID of the Asset Cycle Count to update."""
   id: String!
 
-  """
-  New destination for moved Asset results. Set to null to use each result's count location.
-  """
-  moveLocationId: String
-
   """New name for the Cycle Count."""
   name: String
 
@@ -5660,11 +5668,6 @@ input UpdateInventoryCycleCountInput {
 
   """ID of the Inventory Cycle Count to update."""
   id: String!
-
-  """
-  New destination for moved Inventory results. Set to null to use each result's count location.
-  """
-  moveLocationId: String
 
   """New name for the Cycle Count."""
   name: String
