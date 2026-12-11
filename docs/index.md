@@ -1,5 +1,9 @@
 ---
 title: ""
+# Link-preview text (og:description) for shared links. Without it Docusaurus
+# pulls the first line of the page, which drops the <DynamicText /> word and
+# reads "Manage your from anywhere."
+description: "API references and guides for integrating with the Xemelgo platform."
 pagination_next: null
 pagination_prev: null
 ---
