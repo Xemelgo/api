@@ -6,7 +6,12 @@ const config: Config = {
   tagline: "Your API Reference",
   favicon: "img/Xemelgo-Logomark.webp",
 
-  url: "https://xemelgo.github.io",
+  // Served at docs.xemelgo.com/api/. This repo's Pages site has no custom domain of
+  // its own: the Help Center repo (Xemelgo/xemelgo.github.io) is the org's Pages site
+  // with docs.xemelgo.com, and GitHub serves every project site in the org that has no
+  // custom domain under that domain at /<repo>. Old xemelgo.github.io/api/ links
+  // redirect here. Do not set a custom domain on this repo, or that stops working.
+  url: "https://docs.xemelgo.com",
   baseUrl: "/api/",
 
   onBrokenLinks: "throw",
@@ -34,6 +39,12 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Link-preview image (og:image / twitter:image) for every page, so a shared link
+    // in Slack, Teams or email shows the API Docs card instead of an empty box.
+    // 1200x630, with the mark and title inside the central 630x630 because Slack
+    // center-crops it to a square. Matches the knowledge-base Help Center card.
+    image: "img/social-card.png",
+
     docs: {
       sidebar: {
         hideable: true,
@@ -54,7 +65,16 @@ const config: Config = {
 
     footer: {
       style: "dark",
-      links: [],
+      links: [
+        {
+          title: "Resources",
+          items: [
+            // Absolute URL: the Help Center is a separate Docusaurus site on the same
+            // domain, so a relative "/" would resolve inside this site's baseUrl.
+            { label: "Help Center", href: "https://docs.xemelgo.com/" },
+          ],
+        },
+      ],
       copyright: `Copyright © ${new Date().getFullYear()} Xemelgo, Inc.`,
     },
 
