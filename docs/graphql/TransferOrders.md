@@ -2992,14 +2992,15 @@ A location in the tenant's location hierarchy.
 | Field | Type | Description |
 |---|---|---|
 | `categoryId` | `String` | Identifier of the location category this location is classified under. |
-| `childLocationIds` | `[String!]` | Identifiers of locations nested directly beneath this one. |
+| `childLocationIds` | `[String!]` | Identifiers of locations nested directly beneath this one. Returned only by `locations` and `updateLocations`; null where the location is nested in another result, such as an item's location or a route stop. |
 | `customProperties` | `AWSJSON` | Additional custom properties, serialized as a JSON string. |
 | `customerId` | `String` | Identifier of the customer this location belongs to, if any. |
 | `description` | `String` | Free-text description of the location. |
-| `id` | `String` | Unique identifier of the location. |
+| `id` | `String!` | Unique identifier of the location. |
 | `name` | `String` | Display name of the location. |
 | `parentLocationId` | `String` | Identifier of the parent location in the hierarchy, if any. |
 | `roleId` | `String` | Identifier of the location role describing how this location is used. |
+| `uuid` | `String` | Globally unique identifier of the location. |
 
 #### Package {#type-package}
 
